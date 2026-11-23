@@ -18,8 +18,8 @@ import QWindow from './components/QWindow.vue'
 import VolumeBar from './components/VolumeBar.vue'
 import YearNav from './components/YearNav.vue'
 import 'fake-qq-ui/styles/style.css'
-import 'fake-qq-ui/styles/light.scss'
-import 'fake-qq-ui/styles/dark.scss'
+import 'fake-qq-ui/styles/light.css'
+import 'fake-qq-ui/styles/dark.css'
 
 
 export default {

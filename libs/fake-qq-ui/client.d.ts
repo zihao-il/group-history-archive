@@ -9,6 +9,9 @@ import type QVoice from './components/QVoice.vue'
 import type QVoiceLegacy from './components/QVoiceLegacy.vue'
 import type QMessageItem from './components/base/QMessageBase.vue'
 import type QForward from './components/QForward.vue'
+import type QVideo from './components/QVideo.vue'
+import type QRedPacket from './components/QRedPacket.vue'
+import type QCard from './components/QCard.vue'
 
 declare module 'vue' {
   export interface GlobalComponents {
@@ -22,6 +25,10 @@ declare module 'vue' {
     QVoice: typeof QVoice
     QVoiceLegacy: typeof QVoiceLegacy
     QForward: typeof QForward
+    QVideo: typeof QVideo
+    QRedPacket: typeof QRedPacket
+    QCard: typeof QCard
+    QMessageBase: typeof QMessageItem
     QMessageItem: typeof QMessageItem
   }
 }

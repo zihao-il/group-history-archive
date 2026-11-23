@@ -1,4 +1,4 @@
-declare enum QTagColors {
+export declare enum QTagColors {
     sage_green = "sage_green",
     red = "red",
     orange = "orange",

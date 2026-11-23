@@ -20,7 +20,7 @@ export {data}
 export default {
     watch: ['../../../guide/*/*.md'],
     load(): YearItem[] {
-        const guideRoot = path.resolve(__dirname, '../../../guide')
+        const guideRoot = path.resolve(import.meta.dirname, '../../../guide')
         if (!fs.existsSync(guideRoot)) return []
 
         const yearDirs = fs

@@ -5,7 +5,7 @@ import path from 'path'
 
 
 function generateChatSidebar(): any[] {
-    const guideRoot = path.resolve(__dirname, '../guide')
+    const guideRoot = path.resolve(import.meta.dirname, '../guide')
     const currentYear = new Date().getFullYear()
     const yearDirs = fs.readdirSync(guideRoot)
         .filter(name => /^\d{4}$/.test(name))
@@ -65,12 +65,8 @@ export default defineConfig({
     },
 
     vite: {
-        css: {
-            preprocessorOptions: {
-                scss: {
-                    api: 'modern-compiler'
-                }
-            }
+        optimizeDeps: {
+            exclude: ['fake-qq-ui']
         },
         plugins: [
             pagefindPlugin({

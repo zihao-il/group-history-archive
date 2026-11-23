@@ -23,6 +23,32 @@ TagColor 是一个几乎所有组件都拥有的参数，用于群头衔。
 
 而 QTagCustomize 则是一个 interface，使用时传入一个对象。
 
+### 通用消息属性（所有消息组件均支持）
+
+所有继承自消息基类的组件（`QText`, `QImage`, `QFile`, `QReply`, `QVoice`, `QVoiceLegacy`, `QForward`, `QVideo`, `QRedPacket`, `QCard` 等）均支持以下通用属性：
+
+| 属性      | 说明                                                              | 类型                                         | 默认值    |
+| --------- | ----------------------------------------------------------------- | -------------------------------------------- | --------- |
+| time      | 消息时间（显示在昵称旁，如 `'20:12'`）                            | `string`                                     | undefined |
+| status    | 消息状态：`'pending'`（发送中转圈）、`'failed'`（失败叹号可重试） | `'pending' \| 'sending' \| 'failed' \| 'error' \| 'success'` | undefined |
+| reactions | 表情表态列表（气泡下方的贴表情药丸胶囊）                          | `QReaction[]`                                | undefined |
+
+`QReaction` 类型定义如下：
+
+```ts
+interface QReaction {
+  emoji?: string // 表情符号（如 '👍', '❤️'）
+  icon?: string // 图片表情 URL
+  count: number // 表态数量
+  active?: boolean // 当前用户是否已参与表态（高亮显示）
+  id?: string | number
+}
+```
+
+支持的事件：
+- `@retry`: 点击发送失败红色感叹号时触发重发
+- `@reaction-click`: 点击某个表情胶囊时触发，参数为当前 `QReaction` 对象
+
 用法如下：
 
 ```vue
@@ -222,3 +248,80 @@ import { QTagColors } from 'fake-qq-ui'
 | tagColor | 群头像颜色，留空即为灰色                 | `enum`     | QTagColors.grey  |
 | title    | 合并转发标题                             | `string`   | `群聊的聊天记录` |
 | contents | 合并转发内容                             | `string[]` | -                |
+
+## QVideo
+
+视频消息组件（对标 QQ NT 视频封面、时长显示与点击播放交互）。
+
+### QVideo 属性
+
+| 属性        | 说明                                                       | 类型               | 默认值          |
+| ----------- | ---------------------------------------------------------- | ------------------ | --------------- |
+| self        | 是否是浏览者视角发送（即消息是否在右边）                   | `boolean`          | false           |
+| isBot       | 是否为机器人消息                                           | `boolean`          | false           |
+| name        | 用户名                                                     | `string`           | -               |
+| avatar      | 头像来源地址                                               | `string`           | undefined       |
+| tag         | 群头衔内容，留空则表示没有头衔                             | `string`           | undefined       |
+| tagColor    | 群头像颜色，留空即为灰色                                   | `enum`             | QTagColors.grey |
+| poster      | 视频封面图片 URL                                           | `string`           | undefined       |
+| src         | 视频播放地址（提供时点击气泡内即可原位播放）               | `string`           | undefined       |
+| duration    | 视频时长（可传秒数如 `24` 或字符串 `'0:24'`）              | `number \| string` | undefined       |
+| fileSize    | 视频文件大小（如 `'5.8MB'`）                               | `string`           | undefined       |
+| maxWidth    | 最大宽度                                                   | `string`           | `'260px'`       |
+| maxHeight   | 最大高度                                                   | `string`           | `'320px'`       |
+
+### QVideo 事件
+
+- `@click`: 点击视频气泡时触发
+- `@play`: 点击播放时触发
+
+## QRedPacket
+
+QQ 红包消息组件（还原经典金红卡片、金币图标与拆开状态）。
+
+### QRedPacket 属性
+
+| 属性     | 说明                                                         | 类型                                                     | 默认值                 |
+| -------- | ------------------------------------------------------------ | -------------------------------------------------------- | ---------------------- |
+| self     | 是否是浏览者视角发送（即消息是否在右边）                     | `boolean`                                                | false                  |
+| isBot    | 是否为机器人消息                                             | `boolean`                                                | false                  |
+| name     | 用户名                                                       | `string`                                                 | -                      |
+| avatar   | 头像来源地址                                                 | `string`                                                 | undefined              |
+| tag      | 群头衔内容，留空则表示没有头衔                               | `string`                                                 | undefined              |
+| tagColor | 群头像颜色，留空即为灰色                                     | `enum`                                                   | QTagColors.grey        |
+| title    | 红包祝福语 / 口令标题                                        | `string`                                                 | `'恭喜发财，大吉大利'` |
+| brief    | 提示信息                                                     | `string`                                                 | `'查看红包'`           |
+| type     | 红包类型：`'normal'` / `'command'` / `'lucky'` / `'exclusive'` | `'normal' \| 'command' \| 'lucky' \| 'exclusive'`         | `'normal'`             |
+| opened   | 是否已领取 / 已拆开（开启后透明度和文字颜色自动跟随）        | `boolean`                                                | false                  |
+
+### QRedPacket 事件
+
+- `@click`: 点击红包卡片时触发
+
+## QCard
+
+结构化卡片与链接分享消息组件（对标 QQ 小程序、B站/网页卡片、音乐卡片）。
+
+### QCard 属性
+
+| 属性        | 说明                                                   | 类型                             | 默认值          |
+| ----------- | ------------------------------------------------------ | -------------------------------- | --------------- |
+| self        | 是否是浏览者视角发送（即消息是否在右边）               | `boolean`                        | false           |
+| isBot       | 是否为机器人消息                                       | `boolean`                        | false           |
+| name        | 用户名                                                 | `string`                         | -               |
+| avatar      | 头像来源地址                                           | `string`                         | undefined       |
+| tag         | 群头衔内容，留空则表示没有头衔                         | `string`                         | undefined       |
+| tagColor    | 群头像颜色，留空即为灰色                               | `enum`                           | QTagColors.grey |
+| title       | 卡片主标题（超出两行自动省略）                         | `string`                         | -               |
+| desc        | 卡片简介 / 描述（超出两行自动省略）                    | `string`                         | undefined       |
+| icon        | 缩略图 / 小图标 URL（用于水平布局右侧或应用图标）      | `string`                         | undefined       |
+| cover       | 封面大图 URL（用于垂直布局顶部大图）                   | `string`                         | undefined       |
+| source      | 来源名称（如 `'QQ小程序'`、`'哔哩哔哩'`、`'网页分享'`） | `string`                         | `'网页分享'`    |
+| sourceIcon  | 来源左侧小图标 URL（未提供时使用默认分享小图标）       | `string`                         | undefined       |
+| href        | 跳转链接（设置后点击卡片可在新窗口打开）               | `string`                         | undefined       |
+| layout      | 布局模式：`'horizontal'`（水平图文） / `'vertical'`（垂直大图） | `'horizontal' \| 'vertical'`     | `'horizontal'`  |
+
+### QCard 事件
+
+- `@click`: 点击卡片时触发
+

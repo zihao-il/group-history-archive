@@ -13,8 +13,13 @@
 - 图文消息
 - 图片消息
 - 图片文件消息
+- 视频消息（QVideo：封面海报、时长与大小展示、点击播放）
 - 文件消息
 - 引用（回复）消息
+- QQ 红包（QRedPacket：普通/口令/拼手气/专属红包、拆开状态）
+- 结构化卡片与链接分享（QCard：水平图文/垂直大图、应用与来源标注）
+- 消息表情表态（Reactions：对标 QQ NT 气泡底部表情胶囊、选中激活态、计数）
+- 消息发送状态与时间（发送中旋转动效、发送失败感叹号与重试、气泡时间显示）
 - 语音
   - 点击播放
   - 进度条显示音频音量大小
@@ -33,17 +38,17 @@
 
 ## 使用方法
 
-1. 为你的项目添加 `sass-embedded`（推荐）或 `sass` 依赖
+安装组件库：
 
-2. 前往 [Release](https://github.com/Redlnn/FakeQQ-UI/releases/latest)
-   页面，寻找最新的版本的 tar 包下载地址并用你的包管理器添加，如：
+```sh
+pnpm add fake-qq-ui
+```
 
-   ```sh
-   pnpm add fake-qq-ui@latest
-   ```
+可以[注册为全局组件](#注册为全局组件)，也可以[手动按需导入组件](#手动导入)。默认使用预编译 CSS，无需安装 Sass；原有 `styles/light.scss`、`styles/dark.scss` 路径仍可用。
 
-3. 你可以选择将 FakeQQUI 中的所有组件[注册为全局组件](#注册为全局组件)，
-   或者你可以[手动按需导入组件](#手动导入)
+> **样式文件清单（0.3.5 起固定）**：`styles/style.css`（组件样式，必须）、`styles/light.css`、`styles/dark.css`（主题变量）。
+> 同时保留 `styles/fake-qq-ui.css` 作为 `style.css` 的兼容别名，以及 `styles/light.scss`、`styles/dark.scss` 源文件。
+> 若样式路径导入失败（报 `Failed to resolve import`），整个组件库的样式都不会生效、页面看起来像「CSS 没加载」，请先确认包的版本与文件名是否匹配。
 
 ### 注册为全局组件
 
@@ -54,8 +59,8 @@
    import { FakeQQUI } from 'fake-qq-ui'
 
    import 'fake-qq-ui/styles/style.css' // 导入基础样式（必须）
-   import 'fake-qq-ui/styles/light.scss' // 导入浅色模式的 CSS（必须）
-   import 'fake-qq-ui/styles/dark.scss' // 导入深色模式的 CSS（可选）
+   import 'fake-qq-ui/styles/light.css' // 导入浅色模式的 CSS（必须）
+   import 'fake-qq-ui/styles/dark.css' // 导入深色模式的 CSS（可选）
 
    // const app = createApp(App)
    app.use(FakeQQUI)
@@ -96,8 +101,8 @@
    ```js
    // main.ts
    import 'fake-qq-ui/styles/style.css' // 导入基础样式（必须）
-   import 'fake-qq-ui/styles/light.scss' // 导入浅色模式的 CSS（必须）
-   import 'fake-qq-ui/styles/dark.scss' // 导入深色模式的 CSS（可选）
+   import 'fake-qq-ui/styles/light.css' // 导入浅色模式的 CSS（必须）
+   import 'fake-qq-ui/styles/dark.css' // 导入深色模式的 CSS（可选）
    ```
 
    > 深色模式仅支持在 html 根元素的 class 中添加 `dark` 类，不支持媒体查询
@@ -116,6 +121,48 @@
      </div>
    </template>
    ```
+
+### VitePress
+
+在 `.vitepress/theme/index.ts` 中载入样式并注册组件。VitePress 默认主题通过 `html.dark` 切换模式，导入 `dark.css` 即可跟随：
+
+```ts
+import type { Theme } from 'vitepress'
+import DefaultTheme from 'vitepress/theme'
+import { FakeQQUI } from 'fake-qq-ui'
+import 'fake-qq-ui/styles/style.css'
+import 'fake-qq-ui/styles/light.css'
+import 'fake-qq-ui/styles/dark.css'
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.use(FakeQQUI)
+  }
+} satisfies Theme
+```
+
+随后可在 Markdown 中直接使用组件，无需 `<ClientOnly>`：
+
+```md
+<QText name="机器人" tag="助手" tag-color="purple" is-bot>
+  今天天气不错
+</QText>
+```
+
+只想在某个页面使用时，保留样式导入，在该 Markdown 页面的 `<script setup>` 中 `import { QText } from 'fake-qq-ui'`，无需全局注册。
+
+> **本地 `file:` / `link:` 安装时注意**：若用 `"fake-qq-ui": "file:libs/fake-qq-ui"` 这类方式引用本地构建产物，
+> 更新组件库后请清一次 `docs/.vitepress/cache`，或在 `vite.optimizeDeps.exclude` 中排除它：
+>
+> ```ts
+> vite: {
+>   optimizeDeps: { exclude: ['fake-qq-ui'] }
+> }
+> ```
+>
+> 否则 Vite 会继续使用过期的预构建缓存：运行时是旧版组件（旧 `scopeId`），而 `style.css` 是新版（新 `scopeId`），
+> 两者对不上会导致头像、气泡、网格布局等所有 scoped 样式失效——现象和「CSS 没加载」一模一样。
 
 ### 组件 API
 
