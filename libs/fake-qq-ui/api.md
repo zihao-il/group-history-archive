@@ -234,7 +234,29 @@ import { QTagColors } from 'fake-qq-ui'
 
 ## QForward
 
-合并转发消息。
+合并转发消息。点击卡片可打开聊天记录弹窗，支持关闭按钮、Esc 和点击遮罩关闭。
+
+### QForward 插槽
+
+| 插槽名  | 说明 |
+| ------- | ---- |
+| default | 完整聊天记录，可直接放入任意消息组件，也可嵌套另一个 QForward |
+
+提供默认插槽时，卡片按插槽内的消息数量计数，`contents` 仅作为文字摘要；不提供插槽时，展开后将 `contents` 中的每一项作为文字消息展示。详情在打开后才挂载，关闭时卸载。
+
+`QText`、`QImage`、`QFile`、`QReply`、`QVoice`、`QVoiceLegacy`、`QVideo`、`QRedPacket`、`QCard`、`QTip` 和 `QForward` 等组件的用法与直接放在 `QMain` 中一致。
+
+`contents` 可以省略，此时卡片展示标题和消息数量。
+
+```vue
+<q-forward name="小明" :contents="['小红：你好', '小明：[图片]', '小红：[聊天记录]']">
+  <q-text name="小红">你好</q-text>
+  <q-image name="小明" src="/photo.png" />
+  <q-forward name="小红" title="更早的聊天记录">
+    <q-text name="小明">这是一条嵌套转发的消息</q-text>
+  </q-forward>
+</q-forward>
+```
 
 ### QForward 属性
 
@@ -247,7 +269,7 @@ import { QTagColors } from 'fake-qq-ui'
 | tag      | 群头衔内容，留空则表示没有头衔           | `string`   | undefined        |
 | tagColor | 群头像颜色，留空即为灰色                 | `enum`     | QTagColors.grey  |
 | title    | 合并转发标题                             | `string`   | `群聊的聊天记录` |
-| contents | 合并转发内容                             | `string[]` | -                |
+| contents | 卡片文字摘要；无默认插槽时也作为完整内容   | `string[]` | `[]`             |
 
 ## QVideo
 
@@ -277,7 +299,7 @@ import { QTagColors } from 'fake-qq-ui'
 
 ## QRedPacket
 
-QQ 红包消息组件（还原经典金红卡片、金币图标与拆开状态）。
+QQ 红包消息组件，提供拼手气、专属和口令三种竖版红包样式。
 
 ### QRedPacket 属性
 
@@ -289,10 +311,9 @@ QQ 红包消息组件（还原经典金红卡片、金币图标与拆开状态�
 | avatar   | 头像来源地址                                                 | `string`                                                 | undefined              |
 | tag      | 群头衔内容，留空则表示没有头衔                               | `string`                                                 | undefined              |
 | tagColor | 群头像颜色，留空即为灰色                                     | `enum`                                                   | QTagColors.grey        |
-| title    | 红包祝福语 / 口令标题                                        | `string`                                                 | `'恭喜发财，大吉大利'` |
-| brief    | 提示信息                                                     | `string`                                                 | `'查看红包'`           |
-| type     | 红包类型：`'normal'` / `'command'` / `'lucky'` / `'exclusive'` | `'normal' \| 'command' \| 'lucky' \| 'exclusive'`         | `'normal'`             |
-| opened   | 是否已领取 / 已拆开（开启后透明度和文字颜色自动跟随）        | `boolean`                                                | false                  |
+| title    | 红包祝福语 / 口令内容                                        | `string`                                                 | `'恭喜发财'`            |
+| variant  | 红包样式：`'lucky'` / `'exclusive'` / `'command'`             | `'lucky' \| 'exclusive' \| 'command'`                    | `'lucky'`              |
+| opened   | 是否已领取                                                   | `boolean`                                                | false                  |
 
 ### QRedPacket 事件
 
