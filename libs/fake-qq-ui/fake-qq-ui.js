@@ -1,81 +1,91 @@
-import { Comment as e, Fragment as t, Text as n, computed as r, createBlock as i, createCommentVNode as a, createElementBlock as o, createElementVNode as s, createTextVNode as c, createVNode as l, defineComponent as u, getCurrentScope as d, isRef as f, normalizeClass as p, normalizeStyle as m, onBeforeUnmount as h, onMounted as g, onScopeDispose as _, openBlock as v, ref as y, renderList as b, renderSlot as x, resolveDynamicComponent as S, shallowReadonly as C, shallowRef as w, toDisplayString as T, toValue as E, vShow as D, watch as O, withCtx as k, withDirectives as A, withModifiers as j } from "vue";
+import { Comment as e, Fragment as t, Text as n, computed as r, createBlock as i, createCommentVNode as a, createElementBlock as o, createElementVNode as s, createTextVNode as c, createVNode as l, defineComponent as u, getCurrentScope as d, guardReactiveProps as f, isRef as p, mergeProps as m, normalizeClass as h, normalizeProps as g, normalizeStyle as _, onBeforeUnmount as v, onMounted as y, onScopeDispose as b, openBlock as x, ref as S, renderList as C, renderSlot as w, resolveDynamicComponent as T, shallowReadonly as E, shallowRef as D, toDisplayString as O, toValue as k, unref as A, vShow as j, watch as M, withCtx as N, withDirectives as P, withModifiers as F } from "vue";
 // src/package/components/QHeader.vue?vue&type=script&setup=true&lang.ts
-var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
+var ee = { class: "qq-header__title" }, te = /*@__PURE__*/ u({
 	__name: "QHeader",
 	props: { height: { default: 45 } },
 	setup(e) {
-		return (t, n) => (v(), o("header", {
+		return (t, n) => (x(), o("header", {
 			class: "qq-header",
-			style: m({ "--qq-header-height": e.height + "px" })
+			style: _({ "--qq-header-height": e.height + "px" })
 		}, [n[0] ||= s("div", { class: "qq-header__btn-bar" }, [
 			s("span", { class: "qq-header__btn red" }),
 			s("span", { class: "qq-header__btn yellow" }),
 			s("span", { class: "qq-header__btn green" })
-		], -1), s("div", M, [x(t.$slots, "default", {}, void 0, !0)])], 4));
+		], -1), s("div", ee, [w(t.$slots, "default", {}, void 0, !0)])], 4));
 	}
-}), P = (e, t) => {
+}), I = (e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, F = /*#__PURE__*/ P(N, [["__scopeId", "data-v-014fb637"]]), ee = { class: "qq_container" }, I = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, L = /*#__PURE__*/ I(te, [["__scopeId", "data-v-6f25bab0"]]), ne = { class: "qq_container" }, R = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	name: "QMain",
 	__name: "QMain",
 	setup(e) {
-		return (e, t) => (v(), o("main", ee, [x(e.$slots, "default", {}, void 0, !0)]));
+		return (e, t) => (x(), o("div", ne, [w(e.$slots, "default", {}, void 0, !0)]));
 	}
-}), [["__scopeId", "data-v-ce48c77a"]]), L = /* @__PURE__ */ function(e) {
+}), [["__scopeId", "data-v-cec77d81"]]), z = /* @__PURE__ */ function(e) {
 	return e.sage_green = "sage_green", e.red = "red", e.orange = "orange", e.purple = "purple", e.blue = "blue", e.grey = "grey", e;
-}({}), te = { class: "qq-message__avatar-span" }, ne = {
+}({}), re = { class: "qq-message__avatar-span" }, ie = {
 	key: 1,
 	class: "qq-message__text-avatar"
-}, re = { class: "qq-message__user-name nocopy qq-text-ellipsis" }, ie = { class: "qq-text-ellipsis" }, ae = {
+}, ae = { class: "qq-message__user-name nocopy qq-text-ellipsis" }, oe = { class: "qq-text-ellipsis" }, se = {
 	key: 2,
 	class: "qq-bot-label qq-bot-label--middle qq-bot-label--mini"
-}, oe = { class: "message-content__wrapper" }, R = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, ce = {
+	key: 3,
+	class: "qq-message__time"
+}, le = { class: "message-content__wrapper" }, ue = {
+	key: 0,
+	class: "qq-sending",
+	role: "status",
+	"aria-label": "发送中"
+}, de = {
+	key: 0,
+	class: "qq-reactions"
+}, et = ["aria-pressed", "onClick"], tt = ["src", "alt"], nt = { key: 1 }, B = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QMessageBase",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		}
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: { type: Function },
+		onReactionClick: { type: Function }
 	},
 	setup(e) {
-		let t = e, n = r(() => t.tagColor ?? L.grey);
-		return (t, r) => (v(), o("section", { class: p(["message-container", e.self ? ["message-container--self", "message-container--align-right"] : ""]) }, [
-			s("div", te, [e.avatar ? (v(), o("div", {
+		let n = e, i = r(() => n.tagColor ?? z.grey);
+		return (n, r) => (x(), o("section", { class: h(["message-container", e.self ? ["message-container--self", "message-container--align-right"] : ""]) }, [
+			s("div", re, [e.avatar ? (x(), o("div", {
 				key: 0,
-				style: m({ backgroundImage: `url(${e.avatar})` }),
+				style: _({ backgroundImage: `url(${e.avatar})` }),
 				class: "qq-message__avatar"
-			}, null, 4)) : (v(), o("div", ne, [s("span", null, T(e.name[0]), 1)]))]),
-			s("div", re, [
-				s("span", ie, T(e.name), 1),
-				e.tag && typeof n.value == "string" ? (v(), o("div", {
+			}, null, 4)) : (x(), o("div", ie, [s("span", null, O(String.fromCodePoint(e.name.codePointAt(0) ?? 63)), 1)]))]),
+			s("div", ae, [
+				s("span", oe, O(e.name), 1),
+				e.tag && typeof i.value == "string" ? (x(), o("div", {
 					key: 0,
-					class: p(["q-tag qq-message__user-label", [`q-tag--${n.value}`]])
-				}, T(e.tag), 3)) : e.tag && typeof n.value == "object" ? (v(), o("div", {
+					class: h(["q-tag qq-message__user-label", [`q-tag--${i.value}`]])
+				}, O(e.tag), 3)) : e.tag && typeof i.value == "object" ? (x(), o("div", {
 					key: 1,
 					class: "q-tag qq-message__user-label",
-					style: m({
-						backgroundColor: n.value.backgroundColor,
-						color: n.value.color
+					style: _({
+						backgroundColor: i.value.backgroundColor,
+						color: i.value.color
 					})
-				}, T(e.tag), 5)) : a("", !0),
-				e.isBot ? (v(), o("label", ae, [...r[0] ||= [s("i", {
+				}, O(e.tag), 5)) : a("", !0),
+				e.isBot ? (x(), o("label", se, [...r[1] ||= [s("i", {
 					class: "q-svg-icon q-icon",
 					style: {
 						width: "1em",
 						height: "1em"
 					}
 				}, [s("svg", {
-					id: "channle_robot_small_16",
+					"aria-label": "机器人",
 					viewBox: "0 0 16 16",
 					fill: "none",
 					xmlns: "http://www.w3.org/2000/svg"
@@ -84,18 +94,36 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 					"clip-rule": "evenodd",
 					d: "M8.5 3.29119C8.91311 3.10159 9.2 2.6843 9.2 2.2C9.2 1.53726 8.66274 1 8 1C7.33726 1 6.8 1.53726 6.8 2.2C6.8 2.6843 7.08689 3.10159 7.5 3.29119V4.00015V4.02059C4.42023 4.27466 2 6.85472 2 10V10.5715C2 12.465 3.53502 14 5.42857 14H10.5714C12.465 14 14 12.465 14 10.5715V10C14 6.85472 11.5798 4.27466 8.5 4.02059V4.00015V3.29119ZM13 10.5715V10C13 7.23863 10.7614 5.00005 8 5.00005C5.23858 5.00005 3 7.23863 3 10V10.5715C3 11.9127 4.08731 13 5.42857 13H10.5714C11.9127 13 13 11.9127 13 10.5715ZM5.7002 9.5V7.5H6.7002V9.5H5.7002ZM9.2998 7.5V9.5H10.2998V7.5H9.2998Z",
 					fill: "currentColor"
-				})])], -1)]])) : a("", !0)
+				})])], -1)]])) : a("", !0),
+				e.time ? (x(), o("span", ce, O(e.time), 1)) : a("", !0)
 			]),
-			s("div", oe, [x(t.$slots, "default", {}, void 0, !0)])
+			s("div", le, [w(n.$slots, "default", {}, void 0, !0), e.status === "pending" || e.status === "sending" ? (x(), o("span", ue)) : e.status === "failed" || e.status === "error" ? (x(), o("button", {
+				key: 1,
+				type: "button",
+				class: "qq-retry",
+				"aria-label": "发送失败，点击重试",
+				onClick: r[0] ||= F((t) => e.onRetry?.(), ["stop"])
+			}, "!")) : a("", !0)]),
+			e.reactions?.length ? (x(), o("div", de, [(x(!0), o(t, null, C(e.reactions, (t, n) => (x(), o("button", {
+				key: t.id ?? n,
+				type: "button",
+				class: "qq-reaction-pill",
+				"aria-pressed": !!t.active,
+				onClick: F((n) => e.onReactionClick?.(t), ["stop"])
+			}, [t.icon ? (x(), o("img", {
+				key: 0,
+				src: t.icon,
+				alt: t.emoji || "表情"
+			}, null, 8, tt)) : (x(), o("span", nt, O(t.emoji), 1)), c(" " + O(t.count), 1)], 8, et))), 128))])) : a("", !0)
 		], 2));
 	}
-}), [["__scopeId", "data-v-7c3a2d8c"]]), se = { class: "reply-title" }, ce = { class: "reply-info" }, le = { class: "qq-text-ellipsis" }, ue = { class: "reply-content" }, de = {
+}), [["__scopeId", "data-v-3d6e744e"]]), rt = { class: "reply-title" }, it = { class: "reply-info" }, at = { class: "qq-text-ellipsis" }, ot = { class: "reply-content" }, st = {
 	key: 0,
 	class: "pic"
-}, fe = { class: "image nocopy" }, pe = ["alt", "src"], me = {
+}, ct = { class: "image nocopy" }, lt = ["alt", "src"], ut = {
 	key: 1,
 	class: "mixed-container qq-text-ellipsis"
-}, he = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, dt = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QReplyBase",
 	props: {
 		self: {
@@ -110,31 +138,49 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 		maxImgHeight: { default: "220px" }
 	},
 	setup(e) {
-		return (t, n) => (v(), o("div", { class: p(["reply-element nocopy", e.self ? ["reply-element--self"] : ""]) }, [s("div", se, [s("div", ce, [s("span", le, T(e.target), 1)])]), s("div", ue, [e.replyImageUrl ? (v(), o("div", de, [s("div", fe, [s("img", {
+		return (t, n) => (x(), o("div", { class: h(["reply-element nocopy", e.self ? ["reply-element--self"] : ""]) }, [s("div", rt, [s("div", it, [s("span", at, O(e.target), 1)])]), s("div", ot, [e.replyImageUrl ? (x(), o("div", st, [s("div", ct, [s("img", {
 			class: "image-content",
-			style: m({
+			style: _({
 				"--max-image-width": e.maxImgWidth,
 				"--max-image-height": e.maxImgHeight
 			}),
 			alt: e.replyImageAlt,
 			src: e.replyImageUrl
-		}, null, 12, pe)])])) : (v(), o("span", me, T(e.replyText), 1))])], 2));
+		}, null, 12, lt)])])) : (x(), o("span", ut, O(e.replyText), 1))])], 2));
 	}
-}), [["__scopeId", "data-v-3a432c13"]]), ge = { class: "message-content reply-message__inner" }, z = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}), [["__scopeId", "data-v-3a432c13"]]);
+// src/package/lib/QMessageProps.ts
+function V(e) {
+	let { self: t, name: n, avatar: r, tag: i, tagColor: a, isBot: o, time: s, status: c, reactions: l, onRetry: u, onReactionClick: d } = e;
+	return {
+		self: t,
+		name: n,
+		avatar: r,
+		tag: i,
+		tagColor: a,
+		isBot: o,
+		time: s,
+		status: c,
+		reactions: l,
+		onRetry: u,
+		onReactionClick: d
+	};
+}
+// src/package/components/QReply.vue?vue&type=script&setup=true&lang.ts
+var en = { class: "message-content reply-message__inner" }, H = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QReply",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		target: {},
 		replyText: { default: "" },
 		replyImageUrl: { default: void 0 },
@@ -143,15 +189,8 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 		maxImgHeight: { default: "220px" }
 	},
 	setup(e) {
-		return (t, n) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", { class: p(["msg-content-container reply-message__container", e.self ? "container--self" : "container--others"]) }, [s("div", ge, [l(he, {
+		return (t, n) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("div", { class: h(["msg-content-container reply-message__container", e.self ? "container--self" : "container--others"]) }, [s("div", en, [l(dt, {
 				self: e.self,
 				target: e.target,
 				"reply-text": e.replyText,
@@ -167,83 +206,60 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 				"reply-image-alt",
 				"max-img-width",
 				"max-img-height"
-			]), s("span", null, [x(t.$slots, "default", {}, void 0, !0)])])], 2)]),
+			]), w(t.$slots, "default", {}, void 0, !0)])], 2)]),
 			_: 3
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-57c4891a"]]), B = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}), [["__scopeId", "data-v-a9533cab"]]), U = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QText",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		maxImgWidth: { default: "230px" },
 		maxImgHeight: { default: "250px" }
 	},
 	setup(e) {
-		return (t, n) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", { class: p(["msg-content-container mix-message__container", e.self ? "container--self" : "container--others"]) }, [s("div", {
+		return (t, n) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("div", { class: h(["msg-content-container mix-message__container", e.self ? "container--self" : "container--others"]) }, [s("div", {
 				class: "message-content mix-message__inner",
-				style: m({
+				style: _({
 					"--max-image-width": e.maxImgWidth,
 					"--max-image-height": e.maxImgHeight
 				})
-			}, [s("span", null, [x(t.$slots, "default", {}, void 0, !0)])], 4)], 2)]),
+			}, [w(t.$slots, "default", {}, void 0, !0)], 4)], 2)]),
 			_: 3
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-c26b7d0c"]]), _e = ["href", "download"], ve = { class: "message-content mix-message__inner" }, ye = ["src", "alt"], be = {
+}), [["__scopeId", "data-v-2b5e867f"]]), tn = ["href", "download"], nn = { class: "message-content mix-message__inner" }, rn = ["src", "alt"], an = {
 	key: 0,
 	class: "file-info-mask"
-}, xe = {
+}, on = {
 	key: 0,
 	class: "qq-text-ellipsis",
 	style: { display: "flex" }
-}, Se = { class: "qq-text-ellipsis" }, Ce = { key: 1 }, V = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, sn = { class: "qq-text-ellipsis" }, cn = { key: 1 }, W = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QImage",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		src: {},
 		alt: { default: void 0 },
 		isFile: {
@@ -260,22 +276,15 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 		}
 	},
 	setup(e) {
-		return (t, n) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", { class: p(["msg-content-container mix-message__container mix-message__container--pic", e.self ? "container--self" : "container--others"]) }, [e.isFile && e.canDownload ? (v(), o("a", {
+		return (t, n) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("div", { class: h(["msg-content-container mix-message__container mix-message__container--pic", e.self ? "container--self" : "container--others"]) }, [e.isFile && e.canDownload ? (x(), o("a", {
 				key: 0,
 				class: "file-link",
 				href: e.src,
 				download: e.fileName
-			}, null, 8, _e)) : a("", !0), s("div", ve, [s("div", {
+			}, null, 8, tn)) : a("", !0), s("div", nn, [s("div", {
 				class: "image pic-element",
-				style: m({
+				style: _({
 					"--max-image-width": e.maxWidth,
 					"--max-image-height": e.maxHeight
 				})
@@ -283,35 +292,27 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 				src: e.src,
 				alt: e.alt,
 				class: "image-content"
-			}, null, 8, ye)], 4), e.isFile ? (v(), o("div", be, [e.fileName ? (v(), o("p", xe, [s("span", Se, T(e.fileName), 1)])) : a("", !0), e.fileSize ? (v(), o("p", Ce, T(e.fileSize), 1)) : a("", !0)])) : a("", !0)])], 2)]),
+			}, null, 8, rn)], 4), e.isFile ? (x(), o("div", an, [e.fileName ? (x(), o("p", on, [s("span", sn, O(e.fileName), 1)])) : a("", !0), e.fileSize ? (x(), o("p", cn, O(e.fileSize), 1)) : a("", !0)])) : a("", !0)])], 2)]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-0945e2df"]]), we = { class: "file-message--content nocopy" }, Te = ["href", "download"], Ee = { class: "normal-file file-element" }, De = { class: "file-header" }, Oe = { class: "file-name" }, ke = { class: "qq-text-ellipsis" }, Ae = {
+}), [["__scopeId", "data-v-e01673b2"]]), ln = { class: "file-message--content nocopy" }, un = ["href", "download"], dn = { class: "normal-file file-element" }, er = { class: "file-header" }, tr = { class: "file-name" }, nr = { class: "qq-text-ellipsis" }, rr = {
 	key: 0,
 	class: "file-info"
-}, H = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, G = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QFile",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		fileName: {},
 		fileSize: { default: void 0 },
 		fileSrc: { default: void 0 },
@@ -322,58 +323,44 @@ var M = { class: "qq-header__title" }, N = /*@__PURE__*/ u({
 		}
 	},
 	setup(e) {
-		return (t, n) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", we, [e.fileSrc && e.canDownload ? (v(), o("a", {
+		return (t, n) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("div", ln, [e.fileSrc && e.canDownload ? (x(), o("a", {
 				key: 0,
 				class: "file-link",
 				href: e.fileSrc,
 				download: e.fileName
-			}, null, 8, Te)) : a("", !0), s("div", Ee, [s("div", De, [s("p", Oe, [s("span", ke, T(e.fileName), 1)]), e.iconSrc ? (v(), o("div", {
+			}, null, 8, un)) : a("", !0), s("div", dn, [s("div", er, [s("p", tr, [s("span", nr, O(e.fileName), 1)]), e.iconSrc ? (x(), o("div", {
 				key: 0,
 				class: "file-icon",
-				style: m({ backgroundImage: `url(${e.iconSrc})` })
-			}, null, 4)) : a("", !0)]), e.fileSize ? (v(), o("div", Ae, [s("span", null, T(e.fileSize), 1)])) : a("", !0)])])]),
+				style: _({ backgroundImage: `url(${e.iconSrc})` })
+			}, null, 4)) : a("", !0)]), e.fileSize ? (x(), o("div", rr, [s("span", null, O(e.fileSize), 1)])) : a("", !0)])])]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-8bf4d901"]]), je = {
+}), [["__scopeId", "data-v-15327e9b"]]), ir = {
 	key: 0,
-	class: "message__timestamp no-copy"
-}, Me = { class: "babble" }, Ne = {
+	class: "message__timestamp nocopy"
+}, ar = { class: "babble" }, or = {
 	key: 1,
-	class: "gray-tip-message no-copy"
-}, Pe = { class: "gray-tip-content babble" }, U = /*#__PURE__*/ P(/* @__PURE__ */ u({
+	class: "gray-tip-message nocopy"
+}, sr = { class: "gray-tip-content babble" }, K = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QTip",
 	props: { isTime: {
 		type: Boolean,
 		default: !1
 	} },
 	setup(e) {
-		return (t, n) => e.isTime ? (v(), o("div", je, [s("span", Me, [x(t.$slots, "default", {}, void 0, !0)])])) : (v(), o("div", Ne, [s("div", Pe, [x(t.$slots, "default", {}, void 0, !0)])]));
+		return (t, n) => e.isTime ? (x(), o("div", ir, [s("span", ar, [w(t.$slots, "default", {}, void 0, !0)])])) : (x(), o("div", or, [s("div", sr, [w(t.$slots, "default", {}, void 0, !0)])]));
 	}
-}), [["__scopeId", "data-v-e6e407a4"]]);
-// node_modules/.pnpm/@vueuse+shared@15.1.0_vue@3.5.46_typescript@5.9.3_/node_modules/@vueuse/shared/dist/index.js
-function W(e, t) {
-	return d() ? (_(e, t), !0) : !1;
+}), [["__scopeId", "data-v-8386ec2f"]]);
+// node_modules/.pnpm/@vueuse+shared@15.1.0_vue@3.5.48_typescript@5.9.3_/node_modules/@vueuse/shared/dist/index.js
+function q(e, t) {
+	return d() ? (b(e, t), !0) : !1;
 }
-var G = typeof window < "u" && typeof document < "u";
+var J = typeof window < "u" && typeof document < "u";
 typeof WorkerGlobalScope < "u" && globalThis instanceof WorkerGlobalScope;
-function K(e, t = 1e3, n = {}) {
-	let { immediate: r = !0, immediateCallback: i = !1 } = n, a = null, o = w(!1);
+function Y(e, t = 1e3, n = {}) {
+	let { immediate: r = !0, immediateCallback: i = !1 } = n, a = null, o = D(!1);
 	function s() {
 		a &&= (clearInterval(a), null);
 	}
@@ -381,42 +368,42 @@ function K(e, t = 1e3, n = {}) {
 		o.value = !1, s();
 	}
 	function l() {
-		let n = E(t);
+		let n = k(t);
 		n <= 0 || (o.value = !0, i && e(), s(), o.value && (a = setInterval(e, n)));
 	}
-	return r && G && l(), (f(t) || typeof t == "function") && W(O(t, () => {
-		o.value && G && l();
-	})), W(c), {
-		isActive: C(o),
+	return r && J && l(), (p(t) || typeof t == "function") && q(M(t, () => {
+		o.value && J && l();
+	})), q(c), {
+		isActive: E(o),
 		pause: c,
 		resume: l
 	};
 }
 // src/package/components/base/QVoicePlayIcon.vue?vue&type=script&setup=true&lang.ts
-var Fe = {
+var cr = {
 	id: "play_fill_24",
 	viewBox: "0 0 24 24",
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg"
-}, Ie = /* @__PURE__ */ u({
+}, lr = /* @__PURE__ */ u({
 	name: "QVoicePlayIcon",
 	__name: "QVoicePlayIcon",
 	setup(e) {
-		return (e, t) => (v(), o("svg", Fe, [...t[0] ||= [s("path", {
+		return (e, t) => (x(), o("svg", cr, [...t[0] ||= [s("path", {
 			d: "M6 20.2428V3.75722C6 2.56846 7.31683 1.85207 8.31488 2.49786L21.0537 10.7406C21.9672 11.3317 21.9672 12.6683 21.0537 13.2594L8.31488 21.5021C7.31683 22.1479 6 21.4315 6 20.2428Z",
 			fill: "currentColor"
 		}, null, -1)]]));
 	}
-}), Le = {
+}), ur = {
 	id: "pause_24",
 	viewBox: "0 0 24 24",
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg"
-}, Re = /* @__PURE__ */ u({
+}, dr = /* @__PURE__ */ u({
 	name: "QVoicePauseIcon",
 	__name: "QVoicePauseIcon",
 	setup(e) {
-		return (e, t) => (v(), o("svg", Le, [...t[0] ||= [s("path", {
+		return (e, t) => (x(), o("svg", ur, [...t[0] ||= [s("path", {
 			"fill-rule": "evenodd",
 			"clip-rule": "evenodd",
 			d: "M17 4C17.5523 4 18 4.44771 18 5L18 19C18 19.5523 17.5523 20 17 20L15 20C14.4477 20 14 19.5523 14 19L14 5C14 4.44771 14.4477 4 15 4L17 4Z",
@@ -428,27 +415,26 @@ var Fe = {
 			fill: "currentColor"
 		}, null, -1)]]));
 	}
-}), ze = { class: "ptt-message__inner" }, Be = { class: "ptt-element__top-area" }, Ve = { class: "ptt-element__button" }, He = {
+}), ei = { class: "ptt-message__inner" }, ti = { class: "ptt-element__top-area" }, ni = { class: "ptt-element__button" }, ri = {
 	class: "q-svg-icon q-icon",
 	style: {
 		width: "10px",
 		height: "10px"
 	}
-}, Ue = { class: "ptt-element__duration" }, We = { class: "ptt-element__bottom-area" }, Ge = { class: "ptt-element__bottom-area-text" }, q = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, ii = { class: "ptt-element__duration" }, ai = { class: "ptt-element__bottom-area" }, oi = { class: "ptt-element__bottom-area-text" }, X = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QVoiceBase",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		src: {},
 		text: { default: "[呃，什么都没有听到]" },
 		play: {},
@@ -456,26 +442,19 @@ var Fe = {
 		formatedDuration: {}
 	},
 	setup(e) {
-		let t = y(!1);
-		return (n, r) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", {
-				class: p(["msg-content-container mix-message__container ptt-message nocopy", e.self ? "container--self" : "container--others"]),
-				onContextmenu: r[2] ||= j((e) => t.value = !t.value, ["prevent", "stop"])
-			}, [s("div", ze, [s("div", {
+		let t = S(!1);
+		return (n, r) => (x(), i(B, g(f(A(V)(n.$props))), {
+			default: N(() => [s("div", {
+				class: h(["msg-content-container mix-message__container ptt-message nocopy", e.self ? "container--self" : "container--others"]),
+				onContextmenu: r[2] ||= F((e) => t.value = !t.value, ["prevent", "stop"])
+			}, [s("div", ei, [s("div", {
 				class: "ptt-element",
 				onClick: r[0] ||= (...t) => e.play && e.play(...t)
-			}, [s("div", Be, [
-				s("div", Ve, [s("i", He, [(v(), i(S(e.playPaused ? Ie : Re)))])]),
-				x(n.$slots, "default", {}, void 0, !0),
-				s("div", Ue, [s("span", null, T(e.formatedDuration), 1)])
-			])]), A(s("div", We, [s("div", Ge, [c(T(e.text) + " ", 1), s("div", {
+			}, [s("div", ti, [
+				s("div", ni, [s("i", ri, [(x(), i(T(e.playPaused ? lr : dr)))])]),
+				w(n.$slots, "default", {}, void 0, !0),
+				s("div", ii, [s("span", null, O(e.formatedDuration), 1)])
+			])]), P(s("div", ai, [s("div", oi, [c(O(e.text) + " ", 1), s("div", {
 				class: "ptt-element__bottom-area-icon",
 				onClick: r[1] ||= (e) => t.value = !1
 			}, [...r[3] ||= [s("i", {
@@ -494,93 +473,85 @@ var Fe = {
 				stroke: "currentColor",
 				"stroke-width": "1.5",
 				"stroke-linejoin": "round"
-			})])], -1)]])])], 512), [[D, t.value]])])], 34)]),
+			})])], -1)]])])], 512), [[j, t.value]])])], 34)]),
 			_: 3
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-467a0efc"]]), J = /* @__PURE__ */ u({
+}), [["__scopeId", "data-v-c1582650"]]), Z = /* @__PURE__ */ u({
 	__name: "QVoice",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		src: {},
 		text: { default: "[呃，什么都没有听到]" },
 		volume: { default: 1 }
 	},
 	setup(e) {
-		let n = e, r = y(), c = y(0), l = y(""), u = y([]), d = y(!0), f = y(!0), p, _, x, S;
-		function C(e) {
+		let n = e, r = S(), c = S(0), l = S(""), u = S([]), d = S(!0), f = S(!0), p, h, g, b;
+		function w(e) {
 			return Math.max(4, Math.min(30, Math.floor(e / 1.2)));
 		}
-		function w(e) {
+		function T(e) {
 			return e >= 0 ? 1 : e <= -80 ? .2 : (e - -80) / 80 * .8 + .2;
 		}
-		function T(e) {
+		function E(e) {
 			let t = Math.floor(e), n = Math.floor(t / 60), r = t % 60;
 			return n > 0 ? `${n}'${r}"` : `${r}"`;
 		}
-		function E() {
-			x?.pause(), x = void 0, p && D && (D.onended = null, D.stop()), D = void 0, d.value = !0, f.value = !0, c.value = 0, r.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)"), r.value?.querySelectorAll(".ptt-element__progress-item").forEach((e) => e.style.removeProperty("--process-item-color"));
+		function D() {
+			g?.pause(), g = void 0, p && O && (O.onended = null, O.stop()), O = void 0, d.value = !0, f.value = !0, c.value = 0, r.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)"), r.value?.querySelectorAll(".ptt-element__progress-item").forEach((e) => e.style.removeProperty("--process-item-color"));
 		}
-		let D, A = 0;
+		let O, k = 0;
 		async function j(e) {
-			let t = ++A, r = p;
-			p = void 0, S = void 0, _ = void 0;
+			let t = ++k, r = p;
+			p = void 0, b = void 0, h = void 0;
 			try {
 				r && await r.close();
 				let i = window.AudioContext ?? window.webkitAudioContext;
 				if (!i) throw Error("AudioContext is not supported by this browser");
 				let a = new i(), o = a.createGain();
-				if (o.gain.value = Math.max(0, Math.min(1, n.volume)), o.connect(a.destination), t !== A) {
+				if (o.gain.value = Math.max(0, Math.min(1, n.volume)), o.connect(a.destination), t !== k) {
 					await a.close();
 					return;
 				}
-				p = a, S = o;
+				p = a, b = o;
 				let s = await fetch(e);
 				if (!s.ok) throw Error(`Failed to load audio (${s.status} ${s.statusText})`);
 				let c = await s.arrayBuffer(), d = await a.decodeAudioData(c);
-				if (t !== A) return;
-				_ = d;
-				let f = _.getChannelData(0), m = C(_.duration), h = Array.from({ length: m }, (e, t) => {
+				if (t !== k) return;
+				h = d;
+				let f = h.getChannelData(0), m = w(h.duration), g = Array.from({ length: m }, (e, t) => {
 					let n = Math.floor(t * f.length / m), r = Math.floor((t + 1) * f.length / m), i = f.subarray(n, r);
 					if (i.length === 0) return 0;
 					let a = Math.sqrt(i.reduce((e, t) => e + t ** 2, 0) / i.length);
 					return 20 * Math.log10(Math.max(a, 1e-10));
 				});
-				l.value = T(_.duration), u.value = h.map(w);
+				l.value = E(h.duration), u.value = g.map(T);
 			} catch (e) {
-				if (t !== A) return;
-				console.error("Error loading audio file:", e), _ = void 0, l.value = "Error", u.value = [];
+				if (t !== k) return;
+				console.error("Error loading audio file:", e), h = void 0, l.value = "Error", u.value = [];
 			}
 		}
-		function M() {
-			if (p !== void 0 && _ !== void 0 && r.value !== void 0 && S !== void 0) {
+		function P() {
+			if (p !== void 0 && h !== void 0 && r.value !== void 0 && b !== void 0) {
 				if (d.value) {
 					let e = p.createBufferSource();
-					e.buffer = _, e.connect(S), e.onended = () => {
-						D === e && (D = void 0, d.value = !0, f.value = !0, x?.pause(), x = void 0, c.value = 0, r.value?.querySelectorAll(".ptt-element__progress-item").forEach((e) => e.style.removeProperty("--process-item-color")), r.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)"));
-					}, D = e, p.resume(), e.start(), d.value = !1, f.value = !1, r.value.style.setProperty("--process-item-color", "var(--qq-text-secondary-01)"), x = new N([...r.value.children], _.duration), x.start();
-				} else p.state === "running" ? (p.suspend(), x?.pause(), f.value = !0) : p.state === "suspended" && (p.resume(), x?.resume(), f.value = !1);
+					e.buffer = h, e.connect(b), e.onended = () => {
+						O === e && (O = void 0, d.value = !0, f.value = !0, g?.pause(), g = void 0, c.value = 0, r.value?.querySelectorAll(".ptt-element__progress-item").forEach((e) => e.style.removeProperty("--process-item-color")), r.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)"));
+					}, O = e, p.resume(), e.start(), d.value = !1, f.value = !1, r.value.style.setProperty("--process-item-color", "var(--qq-text-secondary-01)"), g = new F([...r.value.children], h.duration), g.start();
+				} else p.state === "running" ? (p.suspend(), g?.pause(), f.value = !0) : p.state === "suspended" && (p.resume(), g?.resume(), f.value = !1);
 			}
 		}
-		class N {
+		class F {
 			progressItems;
 			duration;
 			pauseFn = void 0;
@@ -589,9 +560,9 @@ var Fe = {
 				this.progressItems = e, this.duration = t;
 			}
 			start() {
-				let e = 0, { pause: t, resume: n } = K(() => {
+				let e = 0, { pause: t, resume: n } = Y(() => {
 					d.value ? (t(), e = 0, this.progressItems.forEach((e) => e.style.removeProperty("--process-item-color")), r.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)")) : (this.progressItems[e]?.style.setProperty("--process-item-color", "var(--qq-text_primary)"), e = Math.min(e + 1, this.progressItems.length - 1));
-				}, Math.max(16, this.duration / this.progressItems.length * 1e3), { immediate: !0 }), { pause: i, resume: a } = K(() => {
+				}, Math.max(16, this.duration / this.progressItems.length * 1e3), { immediate: !0 }), { pause: i, resume: a } = Y(() => {
 					d.value ? (i(), c.value = 0) : c.value = Math.min(c.value + 1, 100);
 				}, Math.max(16, this.duration / 100 * 1e3), { immediate: !0 });
 				this.pauseFn = () => {
@@ -607,99 +578,81 @@ var Fe = {
 				this.resumeFn && this.resumeFn();
 			}
 		}
-		return g(async () => {
+		return y(async () => {
 			await j(n.src);
-		}), h(() => {
-			A++, E(), p !== void 0 && p.close();
-		}), O(() => n.src, (e) => {
-			E(), l.value = "", u.value = [], j(e);
-		}), O(() => n.volume, (e) => {
-			S !== void 0 && (S.gain.value = Math.max(0, Math.min(1, e)));
-		}), (n, p) => (v(), i(q, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot,
+		}), v(() => {
+			k++, D(), p !== void 0 && p.close();
+		}), M(() => n.src, (e) => {
+			D(), l.value = "", u.value = [], j(e);
+		}), M(() => n.volume, (e) => {
+			b !== void 0 && (b.gain.value = Math.max(0, Math.min(1, e)));
+		}), (n, p) => (x(), i(X, m(A(V)(n.$props), {
 			src: e.src,
-			play: M,
+			play: P,
 			"play-paused": f.value,
 			"formated-duration": l.value,
 			text: e.text
-		}, {
-			default: k(() => [s("div", {
+		}), {
+			default: N(() => [s("div", {
 				ref_key: "progressItemsRef",
 				ref: r,
 				class: "ptt-element__progress",
 				style: { "--process-item-color": "var(--qq-text_primary)" }
-			}, [d.value ? a("", !0) : (v(), o("div", {
+			}, [d.value ? a("", !0) : (x(), o("div", {
 				key: 0,
 				class: "ptt-element__progress-tag",
-				style: m({ left: `calc(${c.value}% - 1px)` })
-			}, null, 4)), (v(!0), o(t, null, b(u.value, (e, t) => (v(), o("div", {
+				style: _({ left: `calc(${c.value}% - 1px)` })
+			}, null, 4)), (x(!0), o(t, null, C(u.value, (e, t) => (x(), o("div", {
 				key: t,
 				class: "ptt-element__progress-item",
-				style: m({ height: `${e * 100}%` })
+				style: _({ height: `${e * 100}%` })
 			}, null, 4))), 128))], 512)]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot",
+		}, 16, [
 			"src",
 			"play-paused",
 			"formated-duration",
 			"text"
 		]));
 	}
-}), Ke = ["src"], Y = /* @__PURE__ */ u({
+}), si = ["src"], Q = /* @__PURE__ */ u({
 	__name: "QVoiceLegacy",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		src: {},
 		text: { default: "[呃，什么都没有听到]" },
 		volume: { default: 1 }
 	},
 	setup(e) {
-		let n = e, r = y(), c = y(), l = y(0), u = y(0), d = y(""), f = y([]), p = y(!0), h = y(!0), g;
-		function _(e) {
-			let t = Math.max(5, Math.min(25, Math.floor(e / 1.2)));
-			return Array.from({ length: t }, () => x(30, 60));
+		let n = e, r = S(), c = S(), l = S(0), u = S(0), d = S(""), f = S([]), p = S(!0), h = S(!0), g;
+		async function v() {
+			r.value && (r.value.volume = Math.max(0, Math.min(1, n.volume)), u.value = Number.isFinite(r.value.duration) ? r.value.duration : 0, d.value = function(e) {
+				let t = Math.floor(e), n = Math.floor(t / 60), r = t % 60;
+				return n > 0 ? `${n}'${r}"` : `${r}"`;
+			}(u.value), f.value = function(e) {
+				let t = Math.max(5, Math.min(25, Math.floor(e / 1.2)));
+				return Array.from({ length: t }, () => Math.floor(Math.random() * 31) + 30);
+			}(u.value));
 		}
-		function x(e, t) {
-			return Math.floor(Math.random() * (t - e + 1)) + e;
-		}
-		function S(e) {
-			let t = Math.floor(e), n = Math.floor(t / 60), r = t % 60;
-			return n > 0 ? `${n}'${r}"` : `${r}"`;
-		}
-		async function C() {
-			r.value && (r.value.volume = Math.max(0, Math.min(1, n.volume)), u.value = Number.isFinite(r.value.duration) ? r.value.duration : 0, d.value = S(u.value), f.value = _(u.value));
-		}
-		function w() {
+		function y() {
 			r.value?.play().catch((e) => {
-				console.error("Error playing audio file:", e), D();
+				console.error("Error playing audio file:", e), T();
 			});
 		}
-		function T() {
-			r.value && c.value && (h.value = !h.value, p.value ? (p.value = !1, h.value = !1, c.value.style.setProperty("--process-item-color", "var(--qq-text-secondary-01)"), g = new E([...c.value.children]), g.start(), w()) : r.value.paused ? (g?.resume(), h.value = !1, w()) : (r.value.pause(), g?.pause(), h.value = !0));
+		function b() {
+			r.value && c.value && (h.value = !h.value, p.value ? (p.value = !1, h.value = !1, c.value.style.setProperty("--process-item-color", "var(--qq-text-secondary-01)"), g = new w([...c.value.children]), g.start(), y()) : r.value.paused ? (g?.resume(), h.value = !1, y()) : (r.value.pause(), g?.pause(), h.value = !0));
 		}
-		class E {
+		class w {
 			progressItems;
 			pauseFn = void 0;
 			resumeFn = void 0;
@@ -707,9 +660,9 @@ var Fe = {
 				this.progressItems = e;
 			}
 			start() {
-				let e = 0, { pause: t, resume: n } = K(() => {
+				let e = 0, { pause: t, resume: n } = Y(() => {
 					p.value ? (t(), e = 0, this.progressItems.forEach((e) => e.style.removeProperty("--process-item-color")), c.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)")) : (this.progressItems[e]?.style.setProperty("--process-item-color", "var(--qq-text_primary)"), e = Math.min(e + 1, this.progressItems.length - 1));
-				}, Math.max(16, u.value / this.progressItems.length * 1e3), { immediate: !0 }), { pause: r, resume: i } = K(() => {
+				}, Math.max(16, u.value / this.progressItems.length * 1e3), { immediate: !0 }), { pause: r, resume: i } = Y(() => {
 					p.value ? (r(), l.value = 0) : l.value = Math.min(l.value + 1, 100);
 				}, Math.max(16, u.value / 100 * 1e3), { immediate: !0 });
 				this.pauseFn = () => {
@@ -725,174 +678,146 @@ var Fe = {
 				this.resumeFn && this.resumeFn();
 			}
 		}
-		function D() {
+		function T() {
 			p.value = !0, h.value = !0, l.value = 0, g?.pause(), g = void 0, c.value?.querySelectorAll(".ptt-element__progress-item").forEach((e) => e.style.removeProperty("--process-item-color")), c.value?.style.setProperty("--process-item-color", "var(--qq-text_primary)");
 		}
-		return O(() => n.volume, (e) => {
+		return M(() => n.volume, (e) => {
 			r.value !== void 0 && (r.value.volume = Math.max(0, Math.min(1, e)));
-		}, { immediate: !0 }), O(() => n.src, () => {
-			r.value?.pause(), D(), d.value = "", f.value = [];
-		}), (n, u) => (v(), i(q, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot,
+		}, { immediate: !0 }), M(() => n.src, () => {
+			r.value?.pause(), T(), d.value = "", f.value = [];
+		}), (n, u) => (x(), i(X, m(A(V)(n.$props), {
 			src: e.src,
-			play: T,
+			play: b,
 			"play-paused": h.value,
 			"formated-duration": d.value,
 			text: e.text
-		}, {
-			default: k(() => [s("audio", {
+		}), {
+			default: N(() => [s("audio", {
 				ref_key: "audio",
 				ref: r,
 				src: e.src,
-				onEnded: D,
-				onLoadedmetadata: C
-			}, null, 40, Ke), s("div", {
+				onEnded: T,
+				onLoadedmetadata: v
+			}, null, 40, si), s("div", {
 				ref_key: "progressItemsRef",
 				ref: c,
 				class: "ptt-element__progress",
 				style: { "--process-item-color": "var(--qq-text_primary)" }
-			}, [p.value ? a("", !0) : (v(), o("div", {
+			}, [p.value ? a("", !0) : (x(), o("div", {
 				key: 0,
 				class: "ptt-element__progress-tag",
-				style: m({ left: `calc(${l.value}% - 1px)` })
-			}, null, 4)), (v(!0), o(t, null, b(f.value, (e, t) => (v(), o("div", {
+				style: _({ left: `calc(${l.value}% - 1px)` })
+			}, null, 4)), (x(!0), o(t, null, C(f.value, (e, t) => (x(), o("div", {
 				key: t,
 				class: "ptt-element__progress-item",
-				style: m({ height: `${e}%` })
+				style: _({ height: `${e}%` })
 			}, null, 4))), 128))], 512)]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot",
+		}, 16, [
 			"src",
 			"play-paused",
 			"formated-duration",
 			"text"
 		]));
 	}
-}), qe = ["aria-expanded"], Je = { class: "fwd-title qq-text-ellipsis" }, Ye = { class: "count" }, Xe = ["aria-label"], Ze = { class: "forward-header" }, Qe = { class: "qq-text-ellipsis" }, $e = {
+}), ci = ["aria-expanded"], li = { class: "fwd-title qq-text-ellipsis" }, ui = { class: "count" }, di = ["aria-label"], ea = { class: "forward-header" }, ta = { class: "qq-text-ellipsis" }, na = {
 	key: 0,
 	class: "forward-body"
-}, X = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, $ = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QForward",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		title: { default: "群聊的聊天记录" },
 		contents: { default: () => [] }
 	},
 	setup(r) {
-		let l = y(null), u = y(!1);
+		let l = S(null), u = S(!1);
 		function d(r) {
 			return r.reduce((r, i) => i.type === e || i.type === n && !String(i.children).trim() ? r : r + (i.type === t ? d(i.children) : 1), 0);
 		}
-		function f() {
+		function p() {
 			u.value = !0, l.value?.showModal();
 		}
-		function p(e) {
+		function m(e) {
 			let t = l.value;
 			if (!t || e.target !== t) return;
 			let { left: n, right: r, top: i, bottom: a } = t.getBoundingClientRect();
 			(e.clientX < n || e.clientX > r || e.clientY < i || e.clientY > a) && t.close();
 		}
-		return (e, n) => (v(), i(R, {
-			self: r.self,
-			name: r.name,
-			avatar: r.avatar,
-			tag: r.tag,
-			"tag-color": r.tagColor,
-			"is-bot": r.isBot
-		}, {
-			default: k(() => [s("button", {
+		return (e, n) => (x(), i(B, g(f(A(V)(e.$props))), {
+			default: N(() => [s("button", {
 				type: "button",
 				class: "forward-msg nocopy",
 				"aria-haspopup": "dialog",
 				"aria-expanded": u.value,
-				onClick: j(f, ["stop"])
+				onClick: F(p, ["stop"])
 			}, [
-				s("span", Je, T(r.title), 1),
-				(v(!0), o(t, null, b(r.contents, (e, t) => (v(), o("span", {
+				s("span", li, O(r.title), 1),
+				(x(!0), o(t, null, C(r.contents, (e, t) => (x(), o("span", {
 					key: t,
 					class: "fwd-content qq-text-ellipsis"
-				}, T(e), 1))), 128)),
-				s("span", Ye, " 查看" + T(e.$slots.default ? d(e.$slots.default()) : r.contents.length) + "条转发消息 ", 1)
-			], 8, qe), s("dialog", {
+				}, O(e), 1))), 128)),
+				s("span", ui, " 查看" + O(e.$slots.default ? d(e.$slots.default()) : r.contents.length) + "条转发消息 ", 1)
+			], 8, ci), s("dialog", {
 				ref_key: "forwardDialog",
 				ref: l,
 				class: "forward-dialog",
 				"aria-label": r.title,
-				onClick: j(p, ["stop"]),
-				onCancel: n[1] ||= j(() => {}, ["stop"]),
-				onClose: n[2] ||= j((e) => u.value = !1, ["stop"])
-			}, [s("header", Ze, [s("h2", Qe, T(r.title), 1), s("button", {
+				onClick: F(m, ["stop"]),
+				onCancel: n[1] ||= F(() => {}, ["stop"]),
+				onClose: n[2] ||= F((e) => u.value = !1, ["stop"])
+			}, [s("header", ea, [s("h2", ta, O(r.title), 1), s("button", {
 				type: "button",
 				class: "forward-close",
 				"aria-label": "关闭聊天记录",
 				autofocus: "",
-				onClick: n[0] ||= j((e) => l.value?.close(), ["stop"])
-			}, " × ")]), u.value ? (v(), o("div", $e, [x(e.$slots, "default", {}, () => [(v(!0), o(t, null, b(r.contents, (e, t) => (v(), i(B, {
+				onClick: n[0] ||= F((e) => l.value?.close(), ["stop"])
+			}, " × ")]), u.value ? (x(), o("div", na, [w(e.$slots, "default", {}, () => [(x(!0), o(t, null, C(r.contents, (e, t) => (x(), i(U, {
 				key: t,
 				name: r.name
 			}, {
-				default: k(() => [c(T(e), 1)]),
+				default: N(() => [c(O(e), 1)]),
 				_: 2
-			}, 1032, ["name"]))), 128))], !0)])) : a("", !0)], 40, Xe)]),
+			}, 1032, ["name"]))), 128))], !0)])) : a("", !0)], 40, di)]),
 			_: 3
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-297c4569"]]), et = ["src"], tt = ["src"], nt = {
+}), [["__scopeId", "data-v-e4fbe9ca"]]), ra = ["src"], ia = ["src"], aa = {
 	key: 1,
 	class: "q-video-poster-placeholder"
-}, rt = {
+}, oa = {
 	key: 2,
 	class: "q-video-info-bar"
-}, it = {
+}, sa = {
 	key: 0,
 	class: "q-video-duration"
-}, at = {
+}, ca = {
 	key: 1,
 	class: "q-video-size"
-}, Z = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, la = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QVideo",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		src: { default: void 0 },
 		poster: { default: void 0 },
 		duration: { default: void 0 },
@@ -902,7 +827,7 @@ var Fe = {
 	},
 	emits: ["play", "click"],
 	setup(e, { emit: t }) {
-		let n = e, r = t, c = y(!1);
+		let n = e, r = t, c = S(!1);
 		function l(e) {
 			if (e === void 0) return "";
 			if (typeof e == "string") return e;
@@ -912,38 +837,31 @@ var Fe = {
 		function u(e) {
 			r("click", e), n.src && (c.value = !0, r("play"));
 		}
-		return (t, n) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", { class: p(["msg-content-container mix-message__container mix-message__container--pic q-video-wrap nocopy", e.self ? "container--self" : "container--others"]) }, [s("div", {
+		return (t, n) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("div", { class: h(["msg-content-container mix-message__container mix-message__container--pic q-video-wrap nocopy", e.self ? "container--self" : "container--others"]) }, [s("div", {
 				class: "q-video-container",
-				style: m({
+				style: _({
 					"--video-max-width": e.maxWidth,
 					"--video-max-height": e.maxHeight
 				})
-			}, [c.value && e.src ? (v(), o("video", {
+			}, [c.value && e.src ? (x(), o("video", {
 				key: 0,
 				src: e.src,
 				class: "q-video-player",
 				controls: "",
 				autoplay: ""
-			}, null, 8, et)) : (v(), o("div", {
+			}, null, 8, ra)) : (x(), o("div", {
 				key: 1,
 				class: "q-video-preview",
 				onClick: u
 			}, [
-				e.poster ? (v(), o("img", {
+				e.poster ? (x(), o("img", {
 					key: 0,
 					src: e.poster,
 					class: "q-video-poster",
 					alt: "video poster",
 					loading: "lazy"
-				}, null, 8, tt)) : (v(), o("div", nt)),
+				}, null, 8, ia)) : (x(), o("div", aa)),
 				n[0] ||= s("div", {
 					class: "q-video-play-btn",
 					title: "播放视频"
@@ -952,33 +870,40 @@ var Fe = {
 					fill: "currentColor",
 					class: "q-video-play-icon"
 				}, [s("path", { d: "M8 5v14l11-7z" })])], -1),
-				e.duration || e.fileSize ? (v(), o("div", rt, [e.duration ? (v(), o("span", it, T(l(e.duration)), 1)) : a("", !0), e.fileSize ? (v(), o("span", at, T(e.fileSize), 1)) : a("", !0)])) : a("", !0)
+				e.duration || e.fileSize ? (x(), o("div", oa, [e.duration ? (x(), o("span", sa, O(l(e.duration)), 1)) : a("", !0), e.fileSize ? (x(), o("span", ca, O(e.fileSize), 1)) : a("", !0)])) : a("", !0)
 			]))], 4)], 2)]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-2d802078"]]), ot = { class: "q-redpacket__type" }, st = { class: "q-redpacket__title qq-text-ellipsis" }, ct = { class: "q-redpacket__open" }, Q = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}), [["__scopeId", "data-v-50bfdaf0"]]), ua = {
+	class: "q-redpacket__icon",
+	viewBox: "0 0 32 32",
+	fill: "currentColor",
+	"aria-hidden": "true"
+}, da = { key: 0 }, eo = { key: 1 }, to = { fill: "var(--packet-red)" }, no = {
+	key: 0,
+	d: "M16 25.1c-1.2-1-5.6-3.8-5.6-6.4 0-3.1 3.8-4.2 5.6-1.6 1.8-2.6 5.6-1.5 5.6 1.6 0 2.6-4.4 5.4-5.6 6.4Z"
+}, ro = {
+	key: 1,
+	d: "m13 16.6 3 3 3-3M12.8 20h6.4m-6.4 2.5h6.4M16 20v5",
+	fill: "none",
+	stroke: "var(--packet-red)",
+	"stroke-width": "1.8",
+	"stroke-linecap": "round"
+}, io = { class: "q-redpacket__type" }, ao = { class: "q-redpacket__title qq-text-ellipsis" }, oo = { class: "q-redpacket__open" }, so = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QRedPacket",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
 		avatar: {},
 		tag: {},
 		tagColor: {},
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		variant: { default: "lucky" },
 		title: { default: "恭喜发财" },
 		opened: {
@@ -993,63 +918,80 @@ var Fe = {
 			exclusive: "专属红包",
 			command: "口令红包"
 		};
-		return (t, a) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("button", {
-				class: p(["q-redpacket nocopy", [`q-redpacket--${e.variant}`, { "is-opened": e.opened }]]),
+		return (t, a) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("button", {
+				class: h(["q-redpacket nocopy", [`q-redpacket--${e.variant}`, { "is-opened": e.opened }]]),
 				type: "button",
 				onClick: a[0] ||= (e) => n("click", e)
 			}, [
-				a[1] ||= s("span", {
+				a[6] ||= s("span", {
 					class: "q-redpacket__pattern",
 					"aria-hidden": "true"
 				}, null, -1),
-				s("span", ot, T(r[e.variant]), 1),
-				s("span", st, T(e.opened ? "红包已领取" : e.title), 1),
-				s("span", ct, T(e.opened ? "已" : "開"), 1)
+				(x(), o("svg", ua, [e.variant === "command" ? (x(), o("g", da, [...a[1] ||= [s("path", { d: "M16 4C8 4 2 8.9 2 15.4c0 3.7 2 6.8 5.4 8.9L6.2 28a.9.9 0 0 0 1.3 1l6-2.4c.8.1 1.7.2 2.5.2 8 0 14-4.9 14-11.4S24 4 16 4Z" }, null, -1), s("g", { fill: "var(--packet-red)" }, [
+					s("circle", {
+						cx: "10",
+						cy: "15.5",
+						r: "1.7"
+					}),
+					s("circle", {
+						cx: "16",
+						cy: "15.5",
+						r: "1.7"
+					}),
+					s("circle", {
+						cx: "22",
+						cy: "15.5",
+						r: "1.7"
+					})
+				], -1)]])) : (x(), o("g", eo, [a[5] ||= s("path", { d: "M16 2c-5.8 0-9.6 4.6-9.9 11.3-.9.8-1.1 1.8-.8 2.8C3.7 18.4 2 22.5 3 23.4c.7.6 2.1-.6 3.4-2.1.5 2 1.7 3.7 3.3 5-1.9.6-3 1.4-2.7 2.3.5 1.6 6.1 1.4 9 .3 2.9 1.1 8.5 1.3 9-.3.3-.9-.8-1.7-2.7-2.3 1.6-1.3 2.8-3 3.3-5 1.3 1.5 2.7 2.7 3.4 2.1 1-.9-.7-5-2.3-7.3.3-1 .1-2-.8-2.8C25.6 6.6 21.8 2 16 2Z" }, null, -1), s("g", to, [
+					a[2] ||= s("ellipse", {
+						cx: "13.2",
+						cy: "9",
+						rx: "1",
+						ry: "1.6"
+					}, null, -1),
+					a[3] ||= s("ellipse", {
+						cx: "18.8",
+						cy: "9",
+						rx: "1",
+						ry: "1.6"
+					}, null, -1),
+					a[4] ||= s("path", { d: "M11.4 12.5Q16 10 20.6 12.5Q16 15.5 11.4 12.5Z" }, null, -1),
+					e.variant === "exclusive" ? (x(), o("path", no)) : (x(), o("path", ro))
+				])]))])),
+				s("span", io, O(r[e.variant]), 1),
+				s("span", ao, O(e.opened ? "红包已领取" : e.title), 1),
+				s("span", oo, O(e.opened ? "已" : "開"), 1)
 			], 2)]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-cb26d050"]]), lt = {
+}), [["__scopeId", "data-v-885bf46c"]]), co = {
 	key: 0,
 	class: "q-card__banner"
-}, ut = ["src"], dt = { class: "q-card__body" }, ft = { class: "q-card__text-group" }, pt = ["title"], mt = ["title"], ht = {
+}, lo = ["src"], uo = { class: "q-card__body" }, es = { class: "q-card__text-group" }, ts = ["title"], ns = ["title"], rs = {
 	key: 0,
 	class: "q-card__thumb"
-}, gt = ["src"], _t = { class: "q-card__footer" }, vt = { class: "q-card__source" }, yt = ["src"], bt = {
+}, is = ["src"], as = { class: "q-card__footer" }, os = { class: "q-card__source" }, ss = ["src"], cs = {
 	key: 1,
 	viewBox: "0 0 16 16",
 	fill: "currentColor",
 	class: "q-card__source-icon q-card__source-icon--svg"
-}, xt = { class: "q-card__source-text" }, $ = /*#__PURE__*/ P(/* @__PURE__ */ u({
+}, ls = { class: "q-card__source-text" }, us = /*#__PURE__*/ I(/* @__PURE__ */ u({
 	__name: "QCard",
 	props: {
-		self: {
-			type: Boolean,
-			default: !1
-		},
+		self: { type: Boolean },
 		name: {},
-		avatar: { default: void 0 },
-		tag: { default: void 0 },
-		tagColor: { default: void 0 },
-		isBot: {
-			type: Boolean,
-			default: !1
-		},
+		avatar: {},
+		tag: {},
+		tagColor: {},
+		isBot: { type: Boolean },
+		time: {},
+		status: {},
+		reactions: {},
+		onRetry: {},
+		onReactionClick: {},
 		title: {},
 		desc: { default: void 0 },
 		cover: { default: void 0 },
@@ -1065,71 +1007,57 @@ var Fe = {
 		function c(e) {
 			r("click", e), n.href && typeof window < "u" && window.open(n.href, "_blank", "noopener,noreferrer");
 		}
-		return (t, n) => (v(), i(R, {
-			self: e.self,
-			name: e.name,
-			avatar: e.avatar,
-			tag: e.tag,
-			"tag-color": e.tagColor,
-			"is-bot": e.isBot
-		}, {
-			default: k(() => [s("div", {
-				class: p(["q-card nocopy", [`q-card--${e.layout}`]]),
+		return (t, n) => (x(), i(B, g(f(A(V)(t.$props))), {
+			default: N(() => [s("div", {
+				class: h(["q-card nocopy", [`q-card--${e.layout}`]]),
 				onClick: c
 			}, [
-				e.layout === "vertical" && (e.cover || e.icon) ? (v(), o("div", lt, [s("img", {
+				e.layout === "vertical" && (e.cover || e.icon) ? (x(), o("div", co, [s("img", {
 					src: e.cover || e.icon,
 					alt: "card banner",
 					loading: "lazy"
-				}, null, 8, ut)])) : a("", !0),
-				s("div", dt, [s("div", ft, [s("div", {
+				}, null, 8, lo)])) : a("", !0),
+				s("div", uo, [s("div", es, [s("div", {
 					class: "q-card__title",
 					title: e.title
-				}, T(e.title), 9, pt), e.desc ? (v(), o("div", {
+				}, O(e.title), 9, ts), e.desc ? (x(), o("div", {
 					key: 0,
 					class: "q-card__desc",
 					title: e.desc
-				}, T(e.desc), 9, mt)) : a("", !0)]), e.layout === "horizontal" && (e.icon || e.cover) ? (v(), o("div", ht, [s("img", {
+				}, O(e.desc), 9, ns)) : a("", !0)]), e.layout === "horizontal" && (e.icon || e.cover) ? (x(), o("div", rs, [s("img", {
 					src: e.icon || e.cover,
 					alt: "card icon",
 					loading: "lazy"
-				}, null, 8, gt)])) : a("", !0)]),
-				s("div", _t, [s("div", vt, [e.sourceIcon ? (v(), o("img", {
+				}, null, 8, is)])) : a("", !0)]),
+				s("div", as, [s("div", os, [e.sourceIcon ? (x(), o("img", {
 					key: 0,
 					src: e.sourceIcon,
 					class: "q-card__source-icon",
 					alt: ""
-				}, null, 8, yt)) : (v(), o("svg", bt, [...n[0] ||= [s("path", { d: "M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.2a5.79 5.79 0 014.28 1.9L9.67 6.72A3.8 3.8 0 008 6.5c-.56 0-1.1.1-1.6.3L4.85 4.35A5.8 5.8 0 018 2.2zm-4.7 3.3l1.7 1.7a3.8 3.8 0 00-.7 2.3c0 .54.1 1.05.3 1.53L2.6 12.3A5.8 5.8 0 013.3 5.5zm4.7 9.3a5.8 5.8 0 01-3.6-1.25l1.6-1.6a3.8 3.8 0 002 .55c.67 0 1.3-.17 1.84-.46l1.67 1.67A5.8 5.8 0 018 14.8zm4.7-3.5l-1.7-1.7c.2-.5.3-1.03.3-1.6 0-.6-.12-1.15-.34-1.66l1.68-1.68A5.8 5.8 0 0112.7 11.3z" }, null, -1)]])), s("span", xt, T(e.source), 1)])])
+				}, null, 8, ss)) : (x(), o("svg", cs, [...n[0] ||= [s("path", { d: "M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.2a5.79 5.79 0 014.28 1.9L9.67 6.72A3.8 3.8 0 008 6.5c-.56 0-1.1.1-1.6.3L4.85 4.35A5.8 5.8 0 018 2.2zm-4.7 3.3l1.7 1.7a3.8 3.8 0 00-.7 2.3c0 .54.1 1.05.3 1.53L2.6 12.3A5.8 5.8 0 013.3 5.5zm4.7 9.3a5.8 5.8 0 01-3.6-1.25l1.6-1.6a3.8 3.8 0 002 .55c.67 0 1.3-.17 1.84-.46l1.67 1.67A5.8 5.8 0 018 14.8zm4.7-3.5l-1.7-1.7c.2-.5.3-1.03.3-1.6 0-.6-.12-1.15-.34-1.66l1.68-1.68A5.8 5.8 0 0112.7 11.3z" }, null, -1)]])), s("span", ls, O(e.source), 1)])])
 			], 2)]),
 			_: 1
-		}, 8, [
-			"self",
-			"name",
-			"avatar",
-			"tag",
-			"tag-color",
-			"is-bot"
-		]));
+		}, 16));
 	}
-}), [["__scopeId", "data-v-26783e97"]]), St = {
-	QReply: z,
-	QText: B,
-	QImage: V,
-	QFile: H,
-	QTip: U,
-	QVoice: J,
-	QVoiceLegacy: Y,
-	QForward: X,
-	QVideo: Z,
-	QRedPacket: Q,
-	QCard: $,
-	QMessageBase: R,
-	QHeader: F,
-	QMain: I
-}, Ct = { install(e) {
-	for (let [t, n] of Object.entries(St)) e.component(t, n);
-	e.component("QMessageItem", R);
+}), [["__scopeId", "data-v-6f75d614"]]), ds = {
+	QReply: H,
+	QText: U,
+	QImage: W,
+	QFile: G,
+	QTip: K,
+	QVoice: Z,
+	QVoiceLegacy: Q,
+	QForward: $,
+	QVideo: la,
+	QRedPacket: so,
+	QCard: us,
+	QMessageBase: B,
+	QHeader: L,
+	QMain: R
+}, ec = { install(e) {
+	for (let [t, n] of Object.entries(ds)) e.component(t, n);
+	e.component("QMessageItem", B);
 } };
-export { Ct as FakeQQUI, $ as QCard, H as QFile, X as QForward, F as QHeader, V as QImage, I as QMain, R as QMessageBase, Q as QRedPacket, z as QReply, L as QTagColors, B as QText, U as QTip, Z as QVideo, J as QVoice, Y as QVoiceLegacy };
+export { ec as FakeQQUI, us as QCard, G as QFile, $ as QForward, L as QHeader, W as QImage, R as QMain, B as QMessageBase, so as QRedPacket, H as QReply, z as QTagColors, U as QText, K as QTip, la as QVideo, Z as QVoice, Q as QVoiceLegacy };
 
 //# sourceMappingURL=fake-qq-ui.js.map

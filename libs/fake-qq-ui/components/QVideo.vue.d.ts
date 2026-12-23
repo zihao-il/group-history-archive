@@ -1,12 +1,5 @@
-import { default as QTagColors } from '../lib/QTagColors';
-import { default as QTagCustomize } from '../lib/QTagCustomize';
-type __VLS_Props = {
-    self?: boolean;
-    name: string;
-    avatar?: string;
-    tag?: string;
-    tagColor?: QTagColors | keyof typeof QTagColors | QTagCustomize;
-    isBot?: boolean;
+import { QMessageProps } from '../lib/QMessageProps';
+type __VLS_Props = QMessageProps & {
     src?: string;
     poster?: string;
     duration?: number | string;
@@ -21,11 +14,6 @@ declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {}, {}, {
     onPlay?: (() => any) | undefined;
     onClick?: ((event: MouseEvent) => any) | undefined;
 }>, {
-    self: boolean;
-    avatar: string;
-    tag: string;
-    tagColor: "sage_green" | "red" | "orange" | "purple" | "blue" | "grey" | QTagCustomize | QTagColors;
-    isBot: boolean;
     src: string;
     fileSize: string;
     maxWidth: string;

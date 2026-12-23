@@ -708,7 +708,7 @@ packages:
   fake-qq-ui@file:libs/fake-qq-ui:
     resolution: {directory: libs/fake-qq-ui, type: directory}
     peerDependencies:
-      vue: ^3.5.46
+      vue: ^3.5.48
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}

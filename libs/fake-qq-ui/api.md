@@ -33,7 +33,7 @@ TagColor 是一个几乎所有组件都拥有的参数，用于群头衔。
 | status    | 消息状态：`'pending'`（发送中转圈）、`'failed'`（失败叹号可重试） | `'pending' \| 'sending' \| 'failed' \| 'error' \| 'success'` | undefined |
 | reactions | 表情表态列表（气泡下方的贴表情药丸胶囊）                          | `QReaction[]`                                | undefined |
 
-`QReaction` 类型定义如下：
+可用 `import type { QReaction, QMessageProps } from 'fake-qq-ui'` 导入表态和通用消息类型。`QReaction` 类型定义如下：
 
 ```ts
 interface QReaction {
@@ -46,8 +46,8 @@ interface QReaction {
 ```
 
 支持的事件：
-- `@retry`: 点击发送失败红色感叹号时触发重发
-- `@reaction-click`: 点击某个表情胶囊时触发，参数为当前 `QReaction` 对象
+- `@retry`: 点击发送失败红色感叹号时触发。由调用方处理重发并更新 `status`，组件不会发送网络请求。
+- `@reaction-click`: 点击某个表情胶囊时触发，参数为当前 `QReaction` 对象。由调用方更新 `active` 和 `count`。
 
 用法如下：
 
@@ -345,4 +345,3 @@ QQ 红包消息组件，提供拼手气、专属和口令三种竖版红包样�
 ### QCard 事件
 
 - `@click`: 点击卡片时触发
-

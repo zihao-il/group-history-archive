@@ -145,9 +145,12 @@ export default {
 随后可在 Markdown 中直接使用组件，无需 `<ClientOnly>`：
 
 ```md
-<QText name="机器人" tag="助手" tag-color="purple" is-bot>
-  今天天气不错
-</QText>
+<QMain>
+  <QTip is-time>今天 20:12</QTip>
+  <QText name="机器人" tag="助手" tag-color="purple" is-bot :reactions="[{ emoji: '👍', count: 3, active: true }]">今天天气不错</QText>
+  <QText name="我" self time="20:13">明天一起出门吧！</QText>
+  <QTip>小明撤回了一条消息</QTip>
+</QMain>
 ```
 
 只想在某个页面使用时，保留样式导入，在该 Markdown 页面的 `<script setup>` 中 `import { QText } from 'fake-qq-ui'`，无需全局注册。

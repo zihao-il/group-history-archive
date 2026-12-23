@@ -19,3 +19,5 @@ declare const FakeQQUI: Plugin;
 export { FakeQQUI };
 export { QReply, QText, QImage, QFile, QTip, QVoice, QVoiceLegacy, QForward, QVideo, QRedPacket, QCard, QMessageBase, QHeader, QMain, QTagColors };
 export type { QTagCustomize };
+export type { default as QReaction } from './lib/QReaction';
+export type { QMessageProps } from './lib/QMessageProps';
