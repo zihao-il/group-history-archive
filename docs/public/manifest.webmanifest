@@ -8,13 +8,18 @@
   "prefer_related_applications": false,
   "icons": [
     {
-        "src": "favicon-256x.png",
-        "sizes": "256x256",
-        "type": "image/png"
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     },
     {
       "src": "favicon.ico",
-      "sizes": "256x256",
+      "sizes": "16x16 32x32 48x48 64x64 128x128 256x256",
       "type": "image/x-icon"
     }
   ]
