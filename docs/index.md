@@ -4,7 +4,7 @@ layout: home
 
 hero:
   name: "Q群发言档案馆"
-  text: "记录群友各种逆天发言"
+  text: "记录群友各种离谱发言"
   tagline: 请谨慎阅读查看
   actions:
     - theme: brand
@@ -21,22 +21,24 @@ hero:
     alt: 群LOGO
 features:
   - title: 自黑
-    details: 内有自黑发言，请慎重阅读。
+    details: 内有自黑发言，请慎重阅读！！！
     link: /guide/index.md
   - title: 自爆
-    details: 内有自爆发言，请慎重阅读。
+    details: 内有自爆发言，请慎重阅读！！！
     link: /guide/index.md
   - title: 逆天
-    details: 内有逆天发言，请慎重阅读。
+    details: 内有逆天发言，请慎重阅读！！！
     link: /guide/index.md
   - title: 抽象
-    details: 内有抽象发言，请慎重阅读。
+    details: 内有抽象发言，请慎重阅读！！！
     link: /guide/index.md
   - title: 神人
-    details: 内有神人发言，请慎重阅读。
+    details: 内有神人发言，请慎重阅读！！！
     link: /guide/index.md
   - title: 性压抑
-    details: 内有性压抑发言，请慎重阅读。
+    details: 内有性压抑发言，请慎重阅读！！！
     link: /guide/index.md
 ---
+
+<br><img src="/logo.png"/>
 
